@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doraemon Head</title>
+  <style>
+    body { 
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      height:100vh; 
+      margin:0; 
+      background:#f0f8ff; 
+    }
+    canvas { background:white; border:2px solid #000; }
+  </style>
+</head>
+<body>
+<canvas id="myCanvas" width="600" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+
+const cx = 300; // center x
+const cy = 300; // center y
+const headR = 200;
+
+// --- Head (blue circle) ---
+ctx.beginPath();
+ctx.arc(cx, cy, headR, 0, Math.PI * 2);
+ctx.fillStyle = "#0094d1";
+ctx.fill();
+ctx.stroke();
+
+// --- Face (white circle inside) ---
+ctx.beginPath();
+ctx.arc(cx, cy + 20, headR * 0.8, 0, Math.PI * 2);
+ctx.fillStyle = "white";
+ctx.fill();
+ctx.stroke();
+
+// --- Eyes ---
+function drawEye(x, y) {
+  ctx.beginPath();
+  ctx.arc(x, y, 40, 0, Math.PI * 2);
+  ctx.fillStyle = "white";
+  ctx.fill();
+  ctx.stroke();
+
+  // pupil
+  ctx.beginPath();
+  ctx.arc(x + 10, y + 10, 12, 0, Math.PI * 2);
+  ctx.fillStyle = "black";
+  ctx.fill();
+
+  // eye shine
+  ctx.beginPath();
+  ctx.arc(x + 14, y + 7, 4, 0, Math.PI * 2);
+  ctx.fillStyle = "white";
+  ctx.fill();
+}
+drawEye(cx - 45, cy - 60);
+drawEye(cx + 45, cy - 60);
+
+// --- Nose ---
+ctx.beginPath();
+ctx.arc(cx, cy - 10, 20, 0, Math.PI * 2);
+ctx.fillStyle = "red";
+ctx.fill();
+ctx.stroke();
+
+// Nose shine
+ctx.beginPath();
+ctx.arc(cx - 6, cy - 15, 5, 0, Math.PI * 2);
+ctx.fillStyle = "white";
+ctx.fill();
+
+// --- Mouth line ---
+ctx.beginPath();
+ctx.moveTo(cx, cy + 10);
+ctx.lineTo(cx, cy + 100);
+ctx.stroke();
+
+// Smile (big arc)
+ctx.beginPath();
+ctx.arc(cx, cy + 40, 100, 0.1 * Math.PI, 0.85 * Math.PI);
+ctx.stroke();
+
+// --- Whiskers ---
+const whiskerY = [cy - 10, cy + 20, cy + 50];
+whiskerY.forEach((y, i) => {
+  // left
+  ctx.beginPath();
+  ctx.moveTo(cx + 20, y);
+  ctx.lineTo(cx + 120, y - (i + 1) * 10);
+  ctx.stroke();
+
+  // right
+  ctx.beginPath();
+  ctx.moveTo(cx - 20, y);
+  ctx.lineTo(cx - 120, y - (i + 1) * 10);
+  ctx.stroke();
+});
+</script>
+</body>
+</html>
